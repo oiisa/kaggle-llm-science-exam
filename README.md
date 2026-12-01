@@ -123,7 +123,7 @@ TF-IDF с логистической регрессией достиг MAP@3 = 0
 
 uv sync --locked
 
-uv run jupyter lab
+uv run --locked python run_baseline.py
 
-Запустить все ячейки в блокнотах по порядку.
+Запустить все ячейки в блокнотах по порядку (для EDA)
 

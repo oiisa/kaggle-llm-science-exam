@@ -1,5 +1,31 @@
+# Local environment and editor files
 .idea/
 .venv/
-__pycache__/
-.ipynb_checkpoints/
+.env
+.env.local
 .DS_Store
+
+# Python, notebook and build caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+/build/
+/dist/
+*.egg-info/
+
+# Local datasets restored by the download scripts
+/data/
+
+# Local model snapshots; keep the fine-tuning configuration and history
+/checkpoints/**
+!/checkpoints/*/
+!/checkpoints/*/run.json
+!/checkpoints/*/history.csv
+!/checkpoints/*/training_curves.png
+
+# Per-question overlap audits generated from the source datasets
+/results/*/screening.csv
+/results/*/train_screening.csv

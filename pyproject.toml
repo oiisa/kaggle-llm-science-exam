@@ -6,6 +6,7 @@ dependencies = [
     "click>=8.1",
     "matplotlib>=3.11.2",
     "pandas>=3.1.1",
+    "pyarrow>=16",
     "scikit-learn>=1.9.1",
 ]
 
@@ -14,3 +15,11 @@ dev = [
     "ipykernel>=7.4.0",
     "jupyterlab>=4.6.6",
 ]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "science_exam"
+module-root = ""

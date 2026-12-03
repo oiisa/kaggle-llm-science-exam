@@ -1,0 +1,32 @@
+{
+  "dataset": "allenai/sciq",
+  "dataset_revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+  "data_sha256": {
+    "train": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+    "validation": "455dd9f1d725cd3ecbce369799a2fbbdbbfecf51ab84a86d56ba3370dc847b8a"
+  },
+  "protected_test_sha256": {
+    "scillm": "03bc4ead84a5a24fe7bf9e6ff3f42a42ad068529e6dec978456963fde8c1f53e",
+    "kaggle": "a8cf16a486fefdde0da95399d3e85d6356e6cca01a42b5b2b8c224095dc67baa"
+  },
+  "near_duplicate_cosine": 0.9,
+  "train_questions": 11545,
+  "validation_questions": 997,
+  "initial_checkpoint": "distilbert/distilbert-base-uncased",
+  "initial_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "hypothesis": "Supervised science question answering improves the frozen embeddings used by SciLLM logistic regression.",
+  "selection_metric": "SciQ validation MAP@3",
+  "seed": 42,
+  "choice_order_seed": 42,
+  "epochs": 2,
+  "grad_accum": 4,
+  "encoder_lr": 2e-05,
+  "head_lr": 0.001,
+  "torch": "2.15.0",
+  "transformers": "5.22.2",
+  "device": "mps",
+  "max_length": 128,
+  "batch_size": 4,
+  "best_epoch": 2,
+  "best_validation_map_at_3": 0.7671347375459713
+}

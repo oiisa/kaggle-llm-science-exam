@@ -1,0 +1,57 @@
+{
+  "seed": 123,
+  "training_source": "scillm_train",
+  "train_questions": 37010,
+  "test_folds_requested": 5,
+  "split_seed": 42,
+  "raw_train_questions": 37344,
+  "test_questions": 6061,
+  "test_questions_by_source": {
+    "scillm_test": 5861,
+    "kaggle": 200
+  },
+  "raw_test_questions_by_source": {
+    "scillm_test": 5878,
+    "kaggle": 200
+  },
+  "sha256": {
+    "scillm_train": "983d63b3cf69eb12a5cb3b37c92e6c0420fa673d2c1644a3f9fba117e937c716",
+    "scillm_test": "03bc4ead84a5a24fe7bf9e6ff3f42a42ad068529e6dec978456963fde8c1f53e",
+    "kaggle": "a8cf16a486fefdde0da95399d3e85d6356e6cca01a42b5b2b8c224095dc67baa"
+  },
+  "near_duplicate_cosine": 0.9,
+  "train_screening": {
+    "keep": 37010,
+    "kaggle_exact": 202,
+    "invalid_question_or_options": 110,
+    "kaggle_near": 18,
+    "scillm_test_near": 3,
+    "scillm_exact_repeat": 1
+  },
+  "hub_revision": "3067ce812cd923522b2b013677b7267afee44254",
+  "encoder": "distilbert",
+  "distilbert": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "device": "mps",
+    "batch_size": 32,
+    "max_length": 512,
+    "pooling": "mean over non-special, non-padding tokens",
+    "normalization": "l2",
+    "frozen": true,
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  },
+  "classifier": "mlp",
+  "mlp": {
+    "hidden_size": 128,
+    "activation": "relu",
+    "loss": "cross_entropy_over_choices",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "batch_questions": 128,
+    "epochs": 10
+  },
+  "hypothesis": "A nonlinear scorer trained to choose among the five options improves MAP@3 over pairwise logistic regression on the same frozen embeddings."
+}

@@ -8,13 +8,29 @@ from science_exam.models.choice_mlp import (
 from science_exam.preprocessing import prepare_scillm_data
 
 
+def fit_mlp(features, labels, device, seed, method, history):
+    import torch
+
+    head, optimizer, generator = initialize_mlp(features.shape[-1], device, seed)
+    for epoch in range(1, MLP_PARAMS["epochs"] + 1):
+        totals = torch.zeros(3, device=device)
+        for batch, targets in question_batches(features, labels, generator, device):
+            optimizer.zero_grad(set_to_none=True)
+            logits = head(batch).squeeze(-1)
+            loss = torch.nn.functional.cross_entropy(logits, targets)
+            loss.backward()
+            optimizer.step()
+            totals += batch_metric_sums(loss, logits, targets)
+        log_epoch(history, method, epoch, totals, len(labels))
+    return head
+
+
 @experiment_command(
     "distilbert_mlp", bert=True,
     help="Train a two-layer multiple-choice MLP on frozen embeddings from the original DistilBERT.",
 )
 def main(scillm_train, scillm_test, kaggle_test, folds, seed, output, batch_size, device):
     encoder = load_frozen_encoder(batch_size, device, None, seed)
-    import torch
 
     data = prepare_scillm_data(scillm_train, scillm_test, kaggle_test, folds)
     train, test = data.train, data.test
@@ -25,17 +41,7 @@ def main(scillm_train, scillm_test, kaggle_test, folds, seed, output, batch_size
     for method, include_question in INPUT_METHODS:
         click.echo(f"Training DistilBERT + MLP ({method})")
         train_features = encoder.encode(train["prompt"], train[OPTIONS], include_question)
-        head, optimizer, generator = initialize_mlp(train_features.shape[1], encoder.device, seed)
-        for epoch in range(1, MLP_PARAMS["epochs"] + 1):
-            totals = torch.zeros(3, device=encoder.device)
-            for batch, targets in question_batches(train_features, labels, generator, encoder.device):
-                optimizer.zero_grad(set_to_none=True)
-                logits = head(batch).squeeze(-1)
-                loss = torch.nn.functional.cross_entropy(logits, targets)
-                loss.backward()
-                optimizer.step()
-                totals += batch_metric_sums(loss, logits, targets)
-            log_epoch(history, method, epoch, totals, len(labels))
+        head = fit_mlp(train_features, labels, encoder.device, seed, method, history)
         del train_features
 
         test_features = encoder.encode(test["prompt"], test[OPTIONS], include_question)

@@ -1,0 +1,2 @@
+source,method,questions,map_at_3,accuracy_at_1,folds,map_at_3_fold_mean,map_at_3_fold_sd,accuracy_at_1_fold_mean,accuracy_at_1_fold_sd
+combined,answer_only,6061,0.5789198702084364,0.4185777924434912,5,0.5789195613708115,0.008084304391695381,0.4185773482541989,0.008497837482093587

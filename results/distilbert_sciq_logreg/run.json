@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "training_source": "scillm_train",
+  "train_questions": 37010,
+  "test_folds_requested": 5,
+  "split_seed": 42,
+  "raw_train_questions": 37344,
+  "test_questions": 6061,
+  "test_questions_by_source": {
+    "scillm_test": 5861,
+    "kaggle": 200
+  },
+  "raw_test_questions_by_source": {
+    "scillm_test": 5878,
+    "kaggle": 200
+  },
+  "sha256": {
+    "scillm_train": "983d63b3cf69eb12a5cb3b37c92e6c0420fa673d2c1644a3f9fba117e937c716",
+    "scillm_test": "03bc4ead84a5a24fe7bf9e6ff3f42a42ad068529e6dec978456963fde8c1f53e",
+    "kaggle": "a8cf16a486fefdde0da95399d3e85d6356e6cca01a42b5b2b8c224095dc67baa"
+  },
+  "near_duplicate_cosine": 0.9,
+  "train_screening": {
+    "keep": 37010,
+    "kaggle_exact": 202,
+    "invalid_question_or_options": 110,
+    "kaggle_near": 18,
+    "scillm_test_near": 3,
+    "scillm_exact_repeat": 1
+  },
+  "hub_revision": "3067ce812cd923522b2b013677b7267afee44254",
+  "encoder": "distilbert",
+  "classifier": "logreg",
+  "logistic_regression": {
+    "C": 1.0,
+    "solver": "liblinear",
+    "max_iter": 2000
+  },
+  "sciq_best_epoch": 2,
+  "sciq_validation_map_at_3": 0.7671347375459713,
+  "distilbert": {
+    "checkpoint": "/Users/tochkamac/Projects/kaggle-llm-science-exam/checkpoints/distilbert_sciq",
+    "revision": null,
+    "device": "mps",
+    "batch_size": 32,
+    "max_length": 512,
+    "pooling": "mean over non-special, non-padding tokens",
+    "normalization": "l2",
+    "frozen": true,
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  },
+  "encoder_sha256": "50fc0b983c0c6be7d02c974b335e0ab598d9c2fefbc90b3ae7601f0e549d357a"
+}
